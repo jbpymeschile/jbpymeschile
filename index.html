@@ -19,7 +19,20 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--fondo); color: var(--texto); max-width: 480px; margin: 0 auto; padding-bottom: 110px; }
+    
+    body { 
+      background: var(--fondo); 
+      color: var(--texto); 
+      width: 100%;
+      padding-bottom: 100px; 
+    }
+
+    /* CONTENEDOR INTERNO ADAPTATIVO (USA TODOS LOS BORDES EN MÓVIL/TABLET Y SE ORDENA EN PC) */
+    .wrap {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
 
     /* 1. BARRA SUPERIOR CON IDENTIDAD JYV */
     header {
@@ -29,8 +42,16 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
-    .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; }
     .marca { display: flex; align-items: center; gap: 10px; }
     .marca img { width: 42px; height: 42px; border-radius: 8px; background: var(--amarillo); object-fit: contain; }
     .marca h1 { font-size: 1rem; font-weight: 800; line-height: 1.15; }
@@ -40,11 +61,12 @@
       background: rgba(255,255,255,0.12);
       color: var(--amarillo);
       border: 1px solid var(--amarillo);
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 6px;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-admin.activo { background: var(--amarillo); color: var(--azul); }
 
@@ -58,13 +80,18 @@
     }
 
     /* 2. CATEGORÍAS HORIZONTALES */
+    .categorias-bar {
+      background: var(--blanco);
+      border-bottom: 1px solid #E5E7EB;
+      width: 100%;
+    }
     .categorias {
+      max-width: 1320px;
+      margin: 0 auto;
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding: 12px 16px;
-      background: var(--blanco);
-      border-bottom: 1px solid #E5E7EB;
     }
     .cat-btn {
       padding: 7px 14px;
@@ -72,16 +99,20 @@
       border: 1px solid #D1D5DB;
       background: var(--blanco);
       color: var(--texto);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
     .cat-btn.activa { background: var(--amarillo); border-color: var(--amarillo); color: var(--azul); }
 
-    /* 3. GRILLA DE PRODUCTOS CON ESPACIO DE IMAGEN */
-    .contenedor { padding: 14px 16px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    /* 3. GRILLA RESPONSIVA AUTOMÁTICA (2 EN CELULAR -> 3-4 EN TABLET -> 4-5 EN PC) */
+    .contenedor { padding: 14px 16px; max-width: 1320px; margin: 0 auto; }
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 12px; 
+    }
 
     .card {
       background: var(--blanco);
@@ -91,6 +122,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     /* CONTENEDOR DE FOTO DE HERRAMIENTA */
@@ -181,52 +213,56 @@
     .btn-mini { padding: 4px 8px; border: 1px solid #CBD5E1; background: #F8FAFC; border-radius: 4px; font-weight: 800; cursor: pointer; }
 
     /* 4. INFORMACIÓN PRÁCTICA DEL LOCAL */
+    .info-wrap { padding: 0 16px; max-width: 1320px; margin: 16px auto; }
     .info-local {
       background: var(--blanco);
-      margin: 16px;
-      padding: 14px;
+      padding: 16px;
       border-radius: 10px;
       border: 1px solid #E5E7EB;
     }
-    .info-local h2 { font-size: 0.95rem; color: var(--azul); margin-bottom: 8px; }
-    .info-local p { font-size: 0.82rem; color: #374151; margin-bottom: 6px; }
+    .info-local h2 { font-size: 0.98rem; color: var(--azul); margin-bottom: 8px; }
+    .info-local p { font-size: 0.85rem; color: #374151; margin-bottom: 6px; }
     .btn-mapa {
-      display: block;
+      display: inline-block;
       text-align: center;
       background: var(--azul);
       color: var(--blanco);
       text-decoration: none;
-      padding: 10px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.85rem;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
-    /* 5. BARRA INFERIOR FIJA */
+    /* 5. BARRA INFERIOR FIJA DE BORDE A BORDE */
     .barra-inferior {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      max-width: 480px;
-      margin: 0 auto;
+      width: 100%;
       background: var(--azul);
       color: var(--blanco);
       padding: 10px 16px;
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.18);
+    }
+    .barra-inner {
+      max-width: 1320px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      z-index: 30;
     }
     .btn-cotizar {
       background: var(--amarillo);
       color: var(--azul);
       border: none;
-      padding: 10px 16px;
+      padding: 10px 18px;
       border-radius: 8px;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
@@ -242,21 +278,21 @@
     }
     .ticket {
       background: var(--blanco);
-      max-width: 400px;
-      margin: 20px auto;
+      max-width: 440px;
+      margin: 24px auto;
       border-radius: 12px;
-      padding: 18px;
+      padding: 20px;
       border-top: 6px solid var(--amarillo);
     }
     .ticket-header { text-align: center; border-bottom: 1px dashed #CBD5E1; padding-bottom: 12px; margin-bottom: 12px; }
-    .codigo-pedido { font-size: 1.3rem; font-weight: 900; color: var(--azul); letter-spacing: 1px; }
-    .campo { width: 100%; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; margin-bottom: 8px; font-size: 0.88rem; }
+    .codigo-pedido { font-size: 1.35rem; font-weight: 900; color: var(--azul); letter-spacing: 1px; }
+    .campo { width: 100%; padding: 9px 10px; border: 1px solid #CBD5E1; border-radius: 6px; margin-bottom: 8px; font-size: 0.9rem; }
     .linea-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       padding: 8px 0;
       border-bottom: 1px solid #F3F4F6;
     }
@@ -278,7 +314,7 @@
       padding: 12px;
       border-radius: 8px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       margin-top: 12px;
       cursor: pointer;
     }
@@ -287,55 +323,96 @@
       background: #E5E7EB;
       color: #111;
       border: none;
-      padding: 8px;
+      padding: 9px;
       border-radius: 8px;
       font-weight: 700;
       margin-top: 8px;
       cursor: pointer;
+    }
+
+    /* =========================================================
+       ADAPTACIÓN AUTOMÁTICA SEGÚN DISPOSITIVO Y ORIENTACIÓN
+       ========================================================= */
+
+    /* TABLET VERTICAL / CELULAR HORIZONTAL (640px a 959px) -> 3 columnas */
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .foto-box { height: 145px; }
+      .marca h1 { font-size: 1.15rem; }
+      .btn-mapa { width: auto; }
+    }
+
+    /* TABLET HORIZONTAL (MATEPAD 11) Y NOTEBOOK (960px a 1279px) -> 4 columnas + barra superior en línea */
+    @media (min-width: 960px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .header-top { flex-shrink: 0; gap: 16px; }
+      .buscador { max-width: 460px; }
+      .grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .foto-box { height: 160px; }
+      .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
+    }
+
+    /* PC ESCRITORIO ANCHA (1280px o más) -> 5 columnas horizontales */
+    @media (min-width: 1280px) {
+      .grid { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+      .buscador { max-width: 540px; }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="header-top">
-      <div class="marca">
-        <img src="img/logo.png.png" alt="JYV">
-        <div>
-          <h1>Ferretería y Hojalatería JYV</h1>
-          <small>Catálogo y Cotización Rápida</small>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="marca">
+          <img src="img/logo.png.png" alt="JYV">
+          <div>
+            <h1>Ferretería y Hojalatería JYV</h1>
+            <small>Catálogo y Cotización Rápida</small>
+          </div>
         </div>
+        <button class="btn-admin" id="btn-modo-dueno" onclick="toggleAdmin()">Modo Dueño</button>
       </div>
-      <button class="btn-admin" id="btn-modo-dueno" onclick="toggleAdmin()">Modo Dueño</button>
+      <input type="text" class="buscador" id="buscador" placeholder="Buscar por herramienta, medida o SKU (ej. galletera)..." onkeyup="render()">
     </div>
-    <input type="text" class="buscador" id="buscador" placeholder="Buscar por herramienta, medida o SKU (ej. galletera)..." onkeyup="render()">
   </header>
 
-  <div class="categorias">
-    <button class="cat-btn activa" onclick="filtrarCat('Todas', this)">Todas</button>
-    <button class="cat-btn" onclick="filtrarCat('Hojalatería', this)">Hojalatería</button>
-    <button class="cat-btn" onclick="filtrarCat('Eléctricas', this)">Eléctricas</button>
-    <button class="cat-btn" onclick="filtrarCat('Gasfitería', this)">Gasfitería</button>
-    <button class="cat-btn" onclick="filtrarCat('Construcción', this)">Construcción</button>
+  <div class="categorias-bar">
+    <div class="categorias">
+      <button class="cat-btn activa" onclick="filtrarCat('Todas', this)">Todas</button>
+      <button class="cat-btn" onclick="filtrarCat('Hojalatería', this)">Hojalatería</button>
+      <button class="cat-btn" onclick="filtrarCat('Eléctricas', this)">Eléctricas</button>
+      <button class="cat-btn" onclick="filtrarCat('Gasfitería', this)">Gasfitería</button>
+      <button class="cat-btn" onclick="filtrarCat('Construcción', this)">Construcción</button>
+    </div>
   </div>
 
   <div class="contenedor">
     <div class="grid" id="grilla"></div>
   </div>
 
-  <div class="info-local" id="ubicacion">
-    <h2>Información del Local</h2>
-    <p><strong>Horario:</strong> Lunes a Viernes 08:30 a 18:30 hrs | Sábados 09:00 a 14:00 hrs.</p>
-    <p><strong>Logística:</strong> Espacio frente al local para cargar planchas y materiales largos. Despacho disponible en la zona.</p>
-    <a class="btn-mapa" href="https://share.google/7UvsyLF0J3eprojsb" target="_blank">Cómo llegar (Abrir en Google Maps)</a>
+  <div class="info-wrap">
+    <div class="info-local" id="ubicacion">
+      <h2>Información del Local</h2>
+      <p><strong>Horario:</strong> Lunes a Viernes 08:30 a 18:30 hrs | Sábados 09:00 a 14:00 hrs.</p>
+      <p><strong>Logística:</strong> Espacio frente al local para cargar planchas y materiales largos. Despacho disponible en la zona.</p>
+      <a class="btn-mapa" href="https://share.google/7UvsyLF0J3eprojsb" target="_blank">Cómo llegar (Abrir en Google Maps)</a>
+    </div>
   </div>
 
   <div class="barra-inferior">
-    <div>
-      <div style="font-size:0.75rem; color:#D1D5DB;">Lista de cotización (<span id="total-items">0</span>)</div>
-      <div style="font-size:1.25rem; font-weight:800; color:var(--amarillo);" id="total-plata">$0</div>
+    <div class="barra-inner">
+      <div>
+        <div style="font-size:0.75rem; color:#D1D5DB;">Lista de cotización (<span id="total-items">0</span>)</div>
+        <div style="font-size:1.25rem; font-weight:800; color:var(--amarillo);" id="total-plata">$0</div>
+      </div>
+      <button class="btn-cotizar" onclick="abrirComprobante()">Ver Ticket / Pedir</button>
     </div>
-    <button class="btn-cotizar" onclick="abrirComprobante()">Ver Ticket / Pedir</button>
   </div>
 
   <div class="modal" id="modal-ticket">
@@ -366,12 +443,11 @@
   </div>
 
   <script>
-    const TELEFONO_JYV = "56912345678";
+    const TELEFONO_JYV = "56994189308";
 
-    // INVENTARIO CON RUTA DE IMAGEN EN CADA PRODUCTO
     let inventario = [
       { sku: "HOJ-101", nombre: "Canaleta Aguas Lluvias Zinc", medida: "Largo 3m • Espesor 0.4mm", cat: "Hojalatería", precio: 8990, stock: 18, imagen: "img/canaleta.png", tags: "canaleta zinc hojalateria techo lluvia" },
-      { sku: "HOJ-102", nombre: "Caballete Zinc Alum", medida: "Largo 2m • 0.35mm", cat: "Hojalatería", precio: 6490, stock: 3, imagen: "img/Caballete.png", tags: "Caballete cumbrera zinc techo" },
+      { sku: "HOJ-102", nombre: "Caballete Zinc Alum", medida: "Largo 2m • 0.35mm", cat: "Hojalatería", precio: 6490, stock: 3, imagen: "img/Caballete.png", tags: "caballete cumbrera zinc techo" },
       { sku: "ELE-201", nombre: "Esmeril Angular 4 1/2\"", medida: "850W • 220V • Disco 115mm", cat: "Eléctricas", precio: 42990, stock: 4, imagen: "img/esmeril.png", tags: "esmeril galletera amoladora disco corte" },
       { sku: "ELE-202", nombre: "Taladro Percutor 13mm", medida: "650W • Mandril metálico", cat: "Eléctricas", precio: 100500, stock: 0, imagen: "img/taladro.png", tags: "taladro broca percutor" },
       { sku: "GAS-301", nombre: "Codo PVC Sanitario 90°", medida: "110mm • Gris", cat: "Gasfitería", precio: 1890, stock: 35, imagen: "img/codo-pvc.png", tags: "codo pvc tubo desague alcantarillado" },
@@ -404,7 +480,6 @@
       const item = inventario.find(p => p.sku === sku);
       if (item) {
         item.stock = Math.max(0, item.stock + delta);
-        // Si baja el stock por debajo de lo que había en el carrito, ajusta el carrito
         const enCarro = carrito.find(c => c.sku === sku);
         if (enCarro && enCarro.cantidad > item.stock) {
           enCarro.cantidad = item.stock;
@@ -451,7 +526,6 @@
           textoEstado = `Pocas unidades (${disponible})`;
         }
 
-        // Si ya agregó al menos 1, muestra botones - / + para quitar o sumar fácilmente
         const botonAccion = cantCarro > 0 ? `
           <div class="control-cantidad">
             <button class="btn-cant" onclick="quitarUno('${p.sku}')">-</button>
@@ -587,7 +661,7 @@
       });
 
       msg += `%0A*Total Referencial: $${total.toLocaleString("es-CL")}*`;
-      window.open(`https://wa.me/${56994189308}?text=${msg}`, "_blank");
+      window.open(`https://wa.me/${TELEFONO_JYV}?text=${msg}`, "_blank");
     }
 
     render();
