@@ -467,23 +467,23 @@
         <div class="precios-update">Precios actualizados el 17-12 a las 16:13</div>
       </div>
 
-      <input type="text" class="campo" id="cliente-nombre" placeholder="Tu nombre o empresa (ej. Maestro Juan)">
-      <input type="tel" class="campo" id="cliente-telefono" placeholder="Tu teléfono de contacto (ej. +56 9 1234 5678)">
+      <input type="text" class="campo" id="cliente-nombre" placeholder="Tu nombre o empresa (ej. Maestro Juan)" oninput="guardarDatosCliente()">
+      <input type="tel" class="campo" id="cliente-telefono" placeholder="Tu teléfono de contacto (ej. +56 9 1234 5678)" oninput="guardarDatosCliente()">
 
-      <select class="campo" id="cliente-entrega" onchange="toggleDireccion()">
+      <select class="campo" id="cliente-entrega" onchange="toggleDireccion(); guardarDatosCliente();">
         <option value="Retiro en tienda JYV">Retiro en tienda JYV</option>
         <option value="Despacho a obra / domicilio">Necesito despacho a obra / domicilio</option>
       </select>
 
-      <input type="text" class="campo" id="cliente-direccion" placeholder="Dirección o sector para el despacho" style="display:none;">
+      <input type="text" class="campo" id="cliente-direccion" placeholder="Dirección o sector para el despacho" style="display:none;" oninput="guardarDatosCliente()">
 
       <label class="check-row">
-        <input type="checkbox" id="cliente-factura" onchange="toggleFactura()">
+        <input type="checkbox" id="cliente-factura" onchange="toggleFactura(); guardarDatosCliente();">
         Necesito factura
       </label>
-      <input type="text" class="campo" id="cliente-rut" placeholder="RUT para factura (ej. 76.123.456-7)" style="display:none;">
+      <input type="text" class="campo" id="cliente-rut" placeholder="RUT para factura (ej. 76.123.456-7)" style="display:none;" oninput="guardarDatosCliente()">
 
-      <textarea class="campo" id="cliente-comentario" placeholder="Comentario opcional (ej. es para un techo de 6 m)"></textarea>
+      <textarea class="campo" id="cliente-comentario" placeholder="Comentario opcional (ej. es para un techo de 6 m)" oninput="guardarDatosCliente()"></textarea>
 
       <div id="ticket-lista" style="margin: 10px 0;"></div>
 
@@ -502,6 +502,8 @@
     const TELEFONO_JYV = "56997769119";
     const PIN_DUENO = "2026";
     const FECHA_ACTUALIZACION = "17-12 a las 16:13";
+    const KEY_CARRITO = "jb_carrito_jyv";
+    const KEY_DATOS = "jb_datos_jyv";
 
     // Datos públicos del catálogo (SIN campo de stock)
     let inventario = [
@@ -529,8 +531,46 @@
 
     let categoriaActual = "Todas";
     let carrito = [];
+    try {
+      carrito = JSON.parse(localStorage.getItem(KEY_CARRITO)) || [];
+    } catch (e) {
+      carrito = [];
+    }
     let modoDueno = false;
     let codigoActual = "";
+
+    function guardarCarrito() {
+      localStorage.setItem(KEY_CARRITO, JSON.stringify(carrito));
+    }
+
+    function guardarDatosCliente() {
+      const datos = {
+        nombre: document.getElementById("cliente-nombre").value,
+        telefono: document.getElementById("cliente-telefono").value,
+        entrega: document.getElementById("cliente-entrega").value,
+        direccion: document.getElementById("cliente-direccion").value,
+        factura: document.getElementById("cliente-factura").checked,
+        rut: document.getElementById("cliente-rut").value,
+        comentario: document.getElementById("cliente-comentario").value
+      };
+      localStorage.setItem(KEY_DATOS, JSON.stringify(datos));
+    }
+
+    function cargarDatosCliente() {
+      try {
+        const datos = JSON.parse(localStorage.getItem(KEY_DATOS));
+        if (!datos) return;
+        document.getElementById("cliente-nombre").value = datos.nombre || "";
+        document.getElementById("cliente-telefono").value = datos.telefono || "";
+        document.getElementById("cliente-entrega").value = datos.entrega || "Retiro en tienda JYV";
+        document.getElementById("cliente-direccion").value = datos.direccion || "";
+        document.getElementById("cliente-factura").checked = !!datos.factura;
+        document.getElementById("cliente-rut").value = datos.rut || "";
+        document.getElementById("cliente-comentario").value = datos.comentario || "";
+        toggleDireccion();
+        toggleFactura();
+      } catch (e) {}
+    }
 
     function generarCodigoJYV() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -611,7 +651,6 @@
         const enCarro = carrito.find(c => c.sku === p.sku);
         const cantCarro = enCarro ? enCarro.cantidad : 0;
 
-        // Etiqueta de stock y panel de bodega SOLO visibles en Modo Dueño
         let etiquetaDueno = "";
         let controlesAdmin = "";
         if (modoDueno) {
@@ -637,7 +676,6 @@
           `;
         }
 
-        // Al cliente SIEMPRE le muestra "Agregar" sin bloquear ni revelar inventario
         const botonAccion = cantCarro > 0 ? `
           <div class="control-cantidad">
             <button class="btn-cant" onclick="quitarUno('${p.sku}')">-</button>
@@ -722,6 +760,7 @@
       carrito.forEach(i => { cant += i.cantidad; total += i.precio * i.cantidad; });
       document.getElementById("total-items").innerText = cant;
       document.getElementById("total-plata").innerText = "$" + total.toLocaleString("es-CL");
+      guardarCarrito();
     }
 
     function dibujarListaTicket() {
@@ -822,8 +861,9 @@
       window.open(`https://wa.me/${TELEFONO_JYV}?text=${encodeURIComponent(texto)}`, "_blank");
     }
 
+    cargarDatosCliente();
+    actualizarBarra();
     render();
   </script>
 </body>
-</html>
 </html>
